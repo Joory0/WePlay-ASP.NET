@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Search Matches";
+}
+
+<div class="main">
+
+    <section class="box">
+
+        <h2>Search Matches</h2>
+
+        <form asp-controller="Matches" asp-action="SearchResults" method="get">
+
+            <label>Enter game or team name:</label>
+
+            <input type="text" name="SearchPhrase"
+                   placeholder="Search matches..." required>
+
+            <input type="submit" value="Search">
+
+        </form>
+
+        <br>
+
+        <a asp-action="Index">Back to List</a>
+
+    </section>
+
+</div>

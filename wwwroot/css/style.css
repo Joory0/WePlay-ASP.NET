@@ -1,0 +1,228 @@
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #15161B;
+    color: #D6D7DE;
+}
+
+/* ----- Links ----- */
+a:link {
+    color: #39FF88;
+}
+
+a:visited {
+    color: #D17BFF;
+}
+
+h1, h2, h3 {
+    color: #39FF88;
+    text-shadow: 0px 0px 8px rgba(57, 255, 136, 0.6);
+}
+
+h3 {
+    color: #D17BFF;
+    text-shadow: 0px 0px 8px rgba(209, 123, 255, 0.6);
+}
+
+/* ----- Header and menu with neon color and shadow ----- */
+header {
+    background-color: #1E1F26;
+    text-align: center;
+    padding: 10px;
+    border-bottom: 2px solid #D17BFF;
+    box-shadow: 0px 0px 15px rgba(209, 123, 255, 0.5);
+}
+
+.menu {
+    margin: 10px 0px 0px 0px;
+    padding: 0px;
+}
+
+.menu li {
+    display: inline;
+}
+
+.menu a {
+    color: #A9AAB4;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 1px solid #1E1F26;
+    border-radius: 20px;
+}
+
+.menu a:hover {
+    color: #D17BFF;
+    border: 1px solid #D17BFF;
+    box-shadow: 0px 0px 10px #D17BFF;
+}
+
+/* the page the user is on now (best practices) */
+.menu a.current {
+    color: #15161B;
+    background-color: #39FF88;
+    box-shadow: 0px 0px 12px #39FF88;
+}
+
+/* ----- layering (z-index) ----- */
+.hero {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    text-align: center;
+    border-bottom: 2px solid #39FF88;
+    box-shadow: 0px 0px 15px rgba(57, 255, 136, 0.4);
+}
+
+/* glowing circle behind the text */
+.circle {
+    position: absolute;
+    top: -60px;
+    right: -40px;
+    width: 250px;
+    height: 250px;
+    border: 3px solid #D17BFF;
+    border-radius: 50%;
+    box-shadow: 0px 0px 25px #D17BFF;
+    z-index: 1;
+}
+
+/* text in front of the circle */
+.hero-text {
+    position: relative;
+    z-index: 2;
+    padding-top: 50px;
+}
+
+.hero-text h1 {
+    margin: 0px;
+}
+
+.hero-text p {
+    color: #D6D7DE;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* ----- General classes style ----- */
+a.btn {
+    background-color: #39FF88;
+    color: #15161B;
+    padding: 10px 24px;
+    font-weight: bold;
+    border: 2px solid #39FF88;
+    border-radius: 25px;
+    box-shadow: 0px 0px 15px #39FF88;
+}
+
+a.btn:hover {
+    background-color: #15161B;
+    color: #39FF88;
+}
+
+.main {
+    width: 85%;
+    margin: auto;
+}
+
+.box {
+    position: relative;
+    background-color: #1E1F26;
+    padding: 20px;
+    margin: 25px 0px;
+    border: 1px solid #3A3B45;
+    border-left: 4px solid #D17BFF;
+    border-radius: 12px;
+    box-shadow: 0px 0px 12px rgba(209, 123, 255, 0.25);
+}
+
+/* the NEW badge on top of the upcoming matches box (layering) */
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    z-index: 3;
+    background-color: #D17BFF;
+    color: #15161B;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 12px;
+    box-shadow: 0px 0px 12px #D17BFF;
+}
+
+.quick-links {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ----- Lists ----- */
+ul li, ol li {
+    margin-bottom: 8px;
+}
+
+/* ----- Table ----- */
+.matches {
+    width: 100%;
+}
+
+.matches caption {
+    color: #8B8D95;
+    padding-bottom: 8px;
+}
+
+.matches th {
+    background-color: #15161B;
+    color: #39FF88;
+    padding: 10px;
+    border-bottom: 2px solid #39FF88;
+}
+
+.matches td {
+    padding: 10px;
+    border-bottom: 1px solid #3A3B45;
+    text-align: center;
+}
+
+.matches tfoot td {
+    color: #D17BFF;
+    font-style: italic;
+}
+
+/* ----- Multiple columns ----- */
+.columns {
+    column-count: 3;
+    column-gap: 30px;
+    column-rule: 1px solid #D17BFF;
+}
+
+/* ----- Details / Summary ----- */
+summary {
+    font-weight: bold;
+    color: #D17BFF;
+    padding: 6px 0px;
+}
+
+mark {
+    background-color: #D17BFF;
+    color: #15161B;
+}
+
+strong {
+    color: #FFFFFF;
+}
+
+/* ----- Footer nav ----- */
+footer {
+    background-color: #0E0F13;
+    border-top: 2px solid #D17BFF;
+    box-shadow: 0px 0px 15px rgba(209, 123, 255, 0.4);
+    color: #A9AAB4;
+    text-align: center;
+    padding: 15px;
+}
+
+footer a:link, footer a:visited {
+    color: #39FF88;
+}
+

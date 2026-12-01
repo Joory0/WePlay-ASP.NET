@@ -1,0 +1,64 @@
+@model IEnumerable<WePlay.Models.Match>
+
+@{
+    ViewData["Title"] = "Matches";
+}
+
+<div class="main">
+    <section class="box">
+
+        <h2>Matches</h2>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+        <table class="matches">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Time)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Game)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Team1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Team2)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Time)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Game)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Team1)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Team2)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MatchId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.MatchId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.MatchId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+    </section>
+</div>

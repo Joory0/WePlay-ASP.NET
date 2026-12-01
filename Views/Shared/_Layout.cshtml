@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WePlay - @ViewData["Title"]</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="~/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Logo -->
+    <header id="top">
+
+        <img src="~/images/weplay-img.jpg"
+             alt="WePlay logo"
+             width="300"
+             height="90"
+             usemap="#logomap"
+             id="logoPic">
+
+        <map name="logomap">
+            <area shape="rect"
+                  coords="0,0,300,90"
+                  href="@Url.Action("AboutUs", "Home")"
+                  alt="About Us"
+                  onmouseover="zoomPicture()"
+                  onmouseout="resetPicture()">
+        </map>
+
+        <!-- Navigation -->
+        <nav>
+            <ul class="menu">
+
+                <li>
+                    <a asp-area="" asp-controller="Home"
+                       asp-action="Index"
+                       class="@(ViewData["Title"] as string == "Home" ? "current" : "")">Home</a>
+                </li>
+
+                <li>
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login"
+                       class="@(ViewData["Title"] as string == "Login" ? "current" : "")">Login</a>
+                </li>
+
+                <li>
+                    <a asp-area="Identity"
+                       asp-page="/Account/Register"
+                       class="@(ViewData["Title"] as string == "Register" ? "current" : "")">Sign Up</a>
+                </li>
+
+                <li>
+                    <a asp-area="" asp-controller="Home"
+                       asp-action="AboutUs"
+                       class="@(ViewData["Title"] as string == "About Us" ? "current" : "")">About Us</a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+    @RenderBody()
+
+    <!-- Footer -->
+    <footer>
+
+        <p>&copy; 2026 WePlay - CPIS-358 Project</p>
+
+        <p>
+            <a asp-area="" asp-controller="Home"
+               asp-action="Index">Home</a> |
+
+            <a asp-area="Identity"
+               asp-page="/Account/Login">Login</a> |
+
+            <a asp-area="Identity"
+               asp-page="/Account/Register">Sign Up</a> |
+
+            <a asp-area="" asp-controller="Home"
+               asp-action="AboutUs">About Us</a>
+        </p>
+
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="~/js/script.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>
