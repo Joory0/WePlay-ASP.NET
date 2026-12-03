@@ -4,51 +4,58 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
+@* Nouf: replaced the Bootstrap row/col-md-4 divs with the site's main + box layout *@
+<div class="main">
+    <section class="box">
 
-<h4>Match</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
+        @* Nouf: replaced <h1>Create</h1>, <h4>Match</h4> and <hr /> with one heading *@
+        <h2>Add a New Match</h2>
+
         <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @* Nouf: text-danger -> error-text *@
+            <div asp-validation-summary="ModelOnly" class="error-text"></div>
 
-            <div class="form-group">
-                <label asp-for="Date" class="control-label"></label>
-                <input asp-for="Date" class="form-control" />
-                <span asp-validation-for="Date" class="text-danger"></span>
+            @* Nouf: form-group -> field, removed control-label and form-control, text-danger -> error-text (same in every field below) *@
+            <div class="field">
+                <label asp-for="Date"></label>
+                @* Nouf: added type="date" so the box shows the date only *@
+                <input asp-for="Date" type="date" />
+                <span asp-validation-for="Date" class="error-text"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Time" class="control-label"></label>
-                <input asp-for="Time" class="form-control" />
-                <span asp-validation-for="Time" class="text-danger"></span>
+            <div class="field">
+                <label asp-for="Time"></label>
+                <input asp-for="Time" />
+                <span asp-validation-for="Time" class="error-text"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Game" class="control-label"></label>
-                <input asp-for="Game" class="form-control" />
-                <span asp-validation-for="Game" class="text-danger"></span>
+            <div class="field">
+                <label asp-for="Game"></label>
+                <input asp-for="Game" />
+                <span asp-validation-for="Game" class="error-text"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Team1" class="control-label"></label>
-                <input asp-for="Team1" class="form-control" />
-                <span asp-validation-for="Team1" class="text-danger"></span>
+            <div class="field">
+                <label asp-for="Team1"></label>
+                <input asp-for="Team1" />
+                <span asp-validation-for="Team1" class="error-text"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Team2" class="control-label"></label>
-                <input asp-for="Team2" class="form-control" />
-                <span asp-validation-for="Team2" class="text-danger"></span>
+            <div class="field">
+                <label asp-for="Team2"></label>
+                <input asp-for="Team2" />
+                <span asp-validation-for="Team2" class="error-text"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            @* Nouf: removed class="field" so the button keeps the green form-btn style *@
+            <div>
+                @* Nouf: btn btn-primary -> form-btn *@
+                <input type="submit" value="Create" class="form-btn" />
             </div>
         </form>
-    </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+        @* Nouf: moved Back to List inside the box *@
+        <p><a asp-action="Index">Back to List</a></p>
+
+        @* Nouf: closes the new section and div *@
+    </section>
 </div>
