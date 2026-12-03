@@ -44,6 +44,18 @@
                 </li>
 
                 <li>
+                    <a asp-area="" asp-controller="Matches"
+                       asp-action="Index"
+                       class="@(ViewData["Title"] as string == "Matches" ? "current" : "")">Matches</a>
+                </li>
+
+                <li>
+                    <a asp-area="" asp-controller="Matches"
+                       asp-action="SearchForm"
+                       class="@(ViewData["Title"] as string == "Search Matches" ? "current" : "")">Search</a>
+                </li>
+
+                <li>
                     <a asp-area="Identity"
                        asp-page="/Account/Login"
                        class="@(ViewData["Title"] as string == "Login" ? "current" : "")">Login</a>
@@ -76,6 +88,12 @@
         <p>
             <a asp-area="" asp-controller="Home"
                asp-action="Index">Home</a> |
+
+            <a asp-area="" asp-controller="Matches"
+               asp-action="Index">Matches</a> |
+
+            <a asp-area="" asp-controller="Matches"
+               asp-action="SearchForm">Search</a> |
 
             <a asp-area="Identity"
                asp-page="/Account/Login">Login</a> |
