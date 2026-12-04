@@ -55,17 +55,38 @@
                        class="@(ViewData["Title"] as string == "Search Matches" ? "current" : "")">Search</a>
                 </li>
 
+                @* Nouf: link to the Account page that shows the cookies (ASP.NET Part 6, slide 23) *@
                 <li>
-                    <a asp-area="Identity"
-                       asp-page="/Account/Login"
-                       class="@(ViewData["Title"] as string == "Login" ? "current" : "")">Login</a>
+                    <a asp-area="" asp-controller="Account"
+                       asp-action="Index"
+                       class="@(ViewData["Title"] as string == "Account" ? "current" : "")">User Account</a>
                 </li>
 
-                <li>
-                    <a asp-area="Identity"
-                       asp-page="/Account/Register"
-                       class="@(ViewData["Title"] as string == "Register" ? "current" : "")">Sign Up</a>
-                </li>
+                @* Nouf: CHANGED - logged-in users see Logout, visitors see Login and Sign Up *@
+                @* User.Identity.IsAuthenticated: ASP.NET Part 6, slide 14 / @if and else: ASP.NET Part 5, slide 87 *@
+                @if (User.Identity.IsAuthenticated)
+                {
+                    @* Nouf: ADDED - built-in Identity Log out page, same kind of link as Jouri's Login link *@
+                    <li>
+                        <a asp-area="Identity"
+                           asp-page="/Account/Logout"
+                           class="@(ViewData["Title"] as string == "Log out" ? "current" : "")">Logout</a>
+                    </li>
+                }
+                else
+                {
+                    <li>
+                        <a asp-area="Identity"
+                           asp-page="/Account/Login"
+                           class="@(ViewData["Title"] as string == "Login" ? "current" : "")">Login</a>
+                    </li>
+
+                    <li>
+                        <a asp-area="Identity"
+                           asp-page="/Account/Register"
+                           class="@(ViewData["Title"] as string == "Register" ? "current" : "")">Sign Up</a>
+                    </li>
+                }
 
                 <li>
                     <a asp-area="" asp-controller="Home"

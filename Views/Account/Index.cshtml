@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Account";
+    var cookies = Context.Request.Cookies; // Read the cookies (ASP.NET Part 6, slide 21)
+}
+
+@* Nouf: ADDED - main + box instead of the slide's Bootstrap container/card (Jouri's hand-off, page 7) *@
+<div class="main">
+    <section class="box">
+
+        <h2>Account Information</h2>
+
+        <h3>Cookie Values</h3>
+        @* Nouf: ADDED - long cookie values have no spaces, so let the list scroll inside the box (CSS Part 1, p41-42) *@
+        <ul style="overflow: scroll;">
+            @* Nouf: ADDED - list every cookie name and value (ASP.NET Part 6, slide 22) *@
+            @foreach (var c in cookies)
+            {
+                <li>@c.Key : @c.Value</li>
+            }
+        </ul>
+
+    </section>
+
+    @* Nouf: ADDED - session values box (ASP.NET Part 3 updated, slides 36-37) *@
+    <section class="box">
+
+        <h3>Session Values</h3>
+        <ul>
+            <li>Session ID: @ViewBag.sessionId</li>
+            <li>Username: @ViewBag.sessionUserName</li>
+        </ul>
+
+        @* Nouf: ADDED - link back to Home (ASP.NET Part 3 updated, slide 37) *@
+        <a href="@Url.Action("Index", "Home")">Back to Home</a>
+
+    </section>
+</div>

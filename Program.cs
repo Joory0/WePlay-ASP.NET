@@ -14,6 +14,15 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+// Nouf: Step 1 - add session services (ASP.NET Part 3 updated, slides 27-31)
+builder.Services.AddDistributedMemoryCache(); // gives the app a place in the server's memory to store session data
+builder.Services.AddSession(options => { // switches sessions on
+    options.IdleTimeout = TimeSpan.FromSeconds(300); // 5 mins
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true; // Required cookie, no user consent needed
+    options.Cookie.SameSite = SameSiteMode.Strict;
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -34,6 +43,9 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
+
+// Nouf: Step 2 - turn on sessions (ASP.NET Part 3 updated, slide 32)
+app.UseSession();
 
 app.MapControllerRoute(
     name: "default",
