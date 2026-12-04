@@ -1,8 +1,8 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WePlay.Models;
 using WePlay.Data;
+using Microsoft.AspNetCore.Authorization; // Nouf: needed for [Authorize] (ASP.NET Part 5, slides 96-103)
 
 public class MatchesController : Controller
 {
@@ -14,7 +14,7 @@ public class MatchesController : Controller
     }
 
     // GET: MATCHS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Match.ToListAsync());
     }
@@ -53,6 +53,7 @@ public class MatchesController : Controller
     }
 
     // GET: MATCHS/Create
+    [Authorize] // Nouf: only logged-in users can open Create
     public IActionResult Create()
     {
         return View();
@@ -61,6 +62,7 @@ public class MatchesController : Controller
     // POST: MATCHS/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize] // Nouf: only logged-in users can save a new match
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("MatchId,Date,Time,Game,Team1,Team2")] Match match)
@@ -75,6 +77,7 @@ public class MatchesController : Controller
     }
 
     // GET: MATCHS/Edit/5
+    [Authorize] // Nouf: only logged-in users can open Edit
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -93,6 +96,7 @@ public class MatchesController : Controller
     // POST: MATCHS/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize] // Nouf: only logged-in users can save changes
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? id, [Bind("MatchId,Date,Time,Game,Team1,Team2")] Match match)
@@ -126,6 +130,7 @@ public class MatchesController : Controller
     }
 
     // GET: MATCHS/Delete/5
+    [Authorize] // Nouf: only logged-in users can open Delete
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -144,6 +149,7 @@ public class MatchesController : Controller
     }
 
     // POST: MATCHS/Delete/5
+    [Authorize] // Nouf: only logged-in users can delete
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
