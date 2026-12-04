@@ -12,35 +12,42 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="MatchId" />
 
-            <div>
+            @* ===== Nouf: CHANGED - START =====
+               Moved class="field" from each <input> to its <div>, so the Edit page looks like the Create page.
+               The CSS rule ".field input" means "an input INSIDE a box with class field"
+               (descendant selector, CSS Part 1, p26), so the class must be on the div, not on the input. *@
+
+            <div class="field">
                 <label asp-for="Date"></label>
-                <input asp-for="Date" type="date" class="field" />
+                <input asp-for="Date" type="date" />
                 <span asp-validation-for="Date" class="text-danger"></span>
             </div>
 
-            <div>
+            <div class="field">
                 <label asp-for="Time"></label>
-                <input asp-for="Time" class="field" />
+                <input asp-for="Time" />
                 <span asp-validation-for="Time" class="text-danger"></span>
             </div>
 
-            <div>
+            <div class="field">
                 <label asp-for="Game"></label>
-                <input asp-for="Game" class="field" />
+                <input asp-for="Game" />
                 <span asp-validation-for="Game" class="text-danger"></span>
             </div>
 
-            <div>
+            <div class="field">
                 <label asp-for="Team1"></label>
-                <input asp-for="Team1" class="field" />
+                <input asp-for="Team1" />
                 <span asp-validation-for="Team1" class="text-danger"></span>
             </div>
 
-            <div>
+            <div class="field">
                 <label asp-for="Team2"></label>
-                <input asp-for="Team2" class="field" />
+                <input asp-for="Team2" />
                 <span asp-validation-for="Team2" class="text-danger"></span>
             </div>
+
+            @* ===== Nouf: CHANGED - END ===== *@
 
             <button type="submit" class="form-btn">Save</button>
         </form>
