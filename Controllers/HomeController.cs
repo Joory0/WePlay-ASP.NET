@@ -19,7 +19,7 @@ namespace WePlay.Controllers
             _context = context;
         }
 
-        // Nouf: ADDED - creates a cookie (ASP.NET Part 6, slide 12)
+        // Nouf: creates a cookie 
         public IActionResult SetCookies(string cookieName, string cookieValue)
         {
             CookieOptions options = new CookieOptions
@@ -33,7 +33,7 @@ namespace WePlay.Controllers
             return Ok("Cookies has been set.");
         }
 
-        // Nouf: ADDED - saves a value in the user's session (ASP.NET Part 3 updated, slide 33)
+        // Nouf: saves a value in the user's session 
         public IActionResult SetSession(string key, string value)
         {
             // Set session value
@@ -41,32 +41,32 @@ namespace WePlay.Controllers
             return RedirectToAction("Index");
         }
 
-        // Nouf: CHANGED - added cookie and session lines inside Jouri's Index() (Part 6 slide 14 + Part 3 updated slide 34)
+        // Nouf: added cookie and session lines inside Jouri's Index() 
         public async Task<IActionResult> Index()
         {
-            // Nouf: ADDED - create a session id, GUID = Globally Unique Identifier: a random code (Part 3 updated, slide 34)
+            // Nouf: create a session id, GUID 
             SetSession("id", Guid.NewGuid().ToString());
 
-            // Nouf: ADDED - check if the user is authenticated (Part 6, slide 14)
+            // Nouf: check if the user is authenticated 
             if (User.Identity.IsAuthenticated)
             {
-                // Nouf: ADDED - user is logged in, save their username in a cookie (Part 6, slide 14)
+                // Nouf:  user is logged in, save their username in a cookie
                 SetCookies("userName", User.Identity.Name);
-                // Nouf: ADDED - create a session with the username (Part 3 updated, slide 34)
+                // Nouf: create a session with the username 
                 SetSession("username", User.Identity.Name);
             }
             else
             {
-                // Nouf: ADDED - user is not logged in, set a cookie with "guest" (Part 6, slide 14)
+                // Nouf: user is not logged in, set a cookie with "guest" 
                 SetCookies("userName", "guest");
-                // Nouf: ADDED - create a session with "guest" (Part 3 updated, slide 34)
+                // Nouf:  create a session with "guest"
                 SetSession("username", "guest");
             }
 
-            // Nouf: ADDED - save the browser type in a cookie (Part 6, slide 14)
+            // Nouf: ]save the browser type in a cookie 
             SetCookies("browserName", Request.Headers["User-Agent"].ToString());
 
-            // Jouri's original line - kept so Home still shows the matches (Jouri's hand-off, page 5)
+            
             return View(await _context.Match.ToListAsync());
         }
         // to get to about us page

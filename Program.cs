@@ -14,7 +14,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
-// Nouf: Step 1 - add session services (ASP.NET Part 3 updated, slides 27-31)
+// Nouf: Step 1 - add session services 
 builder.Services.AddDistributedMemoryCache(); // gives the app a place in the server's memory to store session data
 builder.Services.AddSession(options => { // switches sessions on
     options.IdleTimeout = TimeSpan.FromSeconds(300); // 5 mins
@@ -33,7 +33,7 @@ if (app.Environment.IsDevelopment())
 else
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    // The default HSTS value is 30 days.I may need to change this for the scenarios
     app.UseHsts();
 }
 
@@ -44,7 +44,7 @@ app.UseRouting();
 
 app.UseAuthorization();
 
-// Nouf: Step 2 - turn on sessions (ASP.NET Part 3 updated, slide 32)
+// Nouf:  turn on sessions 
 app.UseSession();
 
 app.MapControllerRoute(
