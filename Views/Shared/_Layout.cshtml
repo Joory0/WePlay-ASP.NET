@@ -63,7 +63,7 @@
                 </li>
 
                 @* Nouf: CHANGED - logged-in users see Logout, visitors see Login and Sign Up *@
-                @* User.Identity.IsAuthenticated: ASP.NET Part 6, slide 14 / @if and else: ASP.NET Part 5, slide 87 *@
+                @* User.Identity.IsAuthenticated/ @if and else *@
                 @if (User.Identity.IsAuthenticated)
                 {
                     @* Nouf: ADDED - built-in Identity Log out page, same kind of link as Jouri's Login link *@
