@@ -67,7 +67,7 @@ header {
 /* ----- layering (z-index) ----- */
 .hero {
     position: relative;
-    height: 260px;
+    padding-bottom: 40px;
     overflow: hidden;
     text-align: center;
     border-bottom: 2px solid #39FF88;
@@ -164,6 +164,10 @@ ul li, ol li {
 /* ----- Table ----- */
 .matches {
     width: 100%;
+}
+/* if the matches table bigger than phone screen he can scroll inside the box*/
+.box {
+    overflow: auto;
 }
 
 .matches caption {
@@ -312,7 +316,8 @@ footer a:link, footer a:visited {
 
 /* Nouf: ADDED - the form column looks like A1's "box form-box" (CSS Part 1: class p11/p16, width p40, box model p43-45 / CSS Part 2: border-radius p9, box-shadow p13) */
 .col-md-4 {
-    width: 400px;
+    width: 90%;
+    max-width: 400px;
     background-color: #1E1F26;
     padding: 20px;
     margin: 25px 0px;
