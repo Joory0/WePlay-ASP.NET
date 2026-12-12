@@ -494,3 +494,46 @@ function setupLoginForm() {
         validateLoginPassword();
     };
 }
+// ===== Nouf: Add / Edit Match form validation =====
+// Nouf: checks the match form before it is sent, shows an alert and stops the form if something is wrong
+function validateMatch() {
+    // Nouf: read the value of each box in the form
+    var date = document.forms["matchForm"]["Date"].value;
+    var time = document.forms["matchForm"]["Time"].value;
+    var game = document.forms["matchForm"]["Game"].value;
+    var team1 = document.forms["matchForm"]["Team1"].value;
+    var team2 = document.forms["matchForm"]["Team2"].value;
+
+    // Nouf: the date must not be empty
+    if (date == "") {
+        window.alert("Please choose the match date.");
+        return false;
+    }
+    // Nouf: the time must not be empty
+    if (time == "") {
+        window.alert("Please enter the match time.");
+        return false;
+    }
+    // Nouf: the game name must not be empty
+    if (game == "") {
+        window.alert("Please enter the game name.");
+        return false;
+    }
+    // Nouf: Team 1 must not be empty
+    if (team1 == "") {
+        window.alert("Please enter Team 1.");
+        return false;
+    }
+    // Nouf: Team 2 must not be empty
+    if (team2 == "") {
+        window.alert("Please enter Team 2.");
+        return false;
+    }
+    // Nouf: a team cannot play against itself
+    if (team1 == team2) {
+        window.alert("Team 1 and Team 2 must be different teams.");
+        return false;
+    }
+    // Nouf: everything is correct, so the form is sent
+    return true;
+}

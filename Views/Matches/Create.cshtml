@@ -11,7 +11,8 @@
         @* Nouf: replaced <h1>Create</h1>, <h4>Match</h4> and <hr /> with one heading *@
         <h2>Add a New Match</h2>
 
-        <form asp-action="Create">
+        @* Nouf: gives the form a name and runs the JavaScript check before sending *@
+        <form asp-action="Create" name="matchForm" onsubmit="return validateMatch()">
             @* Nouf: text-danger -> error-text *@
             <div asp-validation-summary="ModelOnly" class="error-text"></div>
 
@@ -59,3 +60,10 @@
         @* Nouf: closes the new section and div *@
     </section>
 </div>
+
+@* Nouf: loads the validation scripts, same as the Edit page *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

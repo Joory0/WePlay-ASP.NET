@@ -8,43 +8,45 @@
     <section class="box">
         <h2>Edit Match</h2>
 
-        <form asp-action="Edit" asp-route-id="@Model.MatchId">
+        @* Nouf: same JavaScript check as the Create page *@
+        <form asp-action="Edit" asp-route-id="@Model.MatchId" name="matchForm" onsubmit="return validateMatch()">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="MatchId" />
 
             @* ===== Nouf: CHANGED - START =====
                Moved class="field" from each <input> to its <div>, so the Edit page looks like the Create page.
-               The CSS rule ".field input" means "an input INSIDE a box with class field"
-               , so the class must be on the div, not on the input. *@
+               The CSS rule ".field input" means "an input INSIDE a box with class field",
+               so the class must be on the div, not on the input.
+               Also changed text-danger -> error-text on the messages, so they show under each box like on Create. *@
 
             <div class="field">
                 <label asp-for="Date"></label>
                 <input asp-for="Date" type="date" />
-                <span asp-validation-for="Date" class="text-danger"></span>
+                <span asp-validation-for="Date" class="error-text"></span>
             </div>
 
             <div class="field">
                 <label asp-for="Time"></label>
                 <input asp-for="Time" />
-                <span asp-validation-for="Time" class="text-danger"></span>
+                <span asp-validation-for="Time" class="error-text"></span>
             </div>
 
             <div class="field">
                 <label asp-for="Game"></label>
                 <input asp-for="Game" />
-                <span asp-validation-for="Game" class="text-danger"></span>
+                <span asp-validation-for="Game" class="error-text"></span>
             </div>
 
             <div class="field">
                 <label asp-for="Team1"></label>
                 <input asp-for="Team1" />
-                <span asp-validation-for="Team1" class="text-danger"></span>
+                <span asp-validation-for="Team1" class="error-text"></span>
             </div>
 
             <div class="field">
                 <label asp-for="Team2"></label>
                 <input asp-for="Team2" />
-                <span asp-validation-for="Team2" class="text-danger"></span>
+                <span asp-validation-for="Team2" class="error-text"></span>
             </div>
 
             @* ===== Nouf: CHANGED - END ===== *@
