@@ -55,7 +55,7 @@
                        class="@(ViewData["Title"] as string == "Search Matches" ? "current" : "")">Search</a>
                 </li>
 
-                @* Nouf: link to the Account page that shows the cookies (ASP.NET Part 6, slide 23) *@
+                @* Nouf: link to the Account page that shows the cookies *@
                 <li>
                     <a asp-area="" asp-controller="Account"
                        asp-action="Index"
@@ -64,7 +64,8 @@
 
                 @* Nouf: CHANGED - logged-in users see Logout, visitors see Login and Sign Up *@
                 @* User.Identity.IsAuthenticated/ @if and else *@
-                @if (User.Identity.IsAuthenticated)
+                @* Nouf: User.Identity != null is checked first, so C# does not show a null warning *@
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
                 {
                     @* Nouf: ADDED - built-in Identity Log out page, same kind of link as Jouri's Login link *@
                     <li>
@@ -118,7 +119,7 @@
 
             @* Nouf: logged-in users see Logout in the footer, visitors see Login and Sign Up (same check as the top menu) *@
             @* Nouf: the | is inside a span so it is HTML, not C# code *@
-            @if (User.Identity.IsAuthenticated)
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
             {
                 <a asp-area="Identity"
                    asp-page="/Account/Logout">Logout</a> <span>|</span>

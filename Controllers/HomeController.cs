@@ -48,7 +48,8 @@ namespace WePlay.Controllers
             SetSession("id", Guid.NewGuid().ToString());
 
             // Nouf: check if the user is authenticated 
-            if (User.Identity.IsAuthenticated)
+            // Nouf: also check that Identity and Name are not null, so C# does not show a null warning
+            if (User.Identity != null && User.Identity.IsAuthenticated && User.Identity.Name != null)
             {
                 // Nouf:  user is logged in, save their username in a cookie
                 SetCookies("userName", User.Identity.Name);
@@ -63,18 +64,14 @@ namespace WePlay.Controllers
                 SetSession("username", "guest");
             }
 
-            // Nouf: ]save the browser type in a cookie 
+            // Nouf: save the browser type in a cookie 
             SetCookies("browserName", Request.Headers["User-Agent"].ToString());
 
-            
+
             return View(await _context.Match.ToListAsync());
         }
         // to get to about us page
         public IActionResult AboutUs()
-        {
-            return View();
-        }
-        public IActionResult Privacy()
         {
             return View();
         }
