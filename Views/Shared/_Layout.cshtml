@@ -117,18 +117,19 @@
                asp-action="SearchForm">Search</a> |
 
             @* Nouf: logged-in users see Logout in the footer, visitors see Login and Sign Up (same check as the top menu) *@
+            @* Nouf: the | is inside a span so it is HTML, not C# code *@
             @if (User.Identity.IsAuthenticated)
             {
                 <a asp-area="Identity"
-                   asp-page="/Account/Logout">Logout</a> @:|
+                   asp-page="/Account/Logout">Logout</a> <span>|</span>
             }
             else
             {
                 <a asp-area="Identity"
-                   asp-page="/Account/Login">Login</a> @:|
+                   asp-page="/Account/Login">Login</a> <span>|</span>
 
                 <a asp-area="Identity"
-                   asp-page="/Account/Register">Sign Up</a> @:|
+                   asp-page="/Account/Register">Sign Up</a> <span>|</span>
             }
 
             <a asp-area="" asp-controller="Home"
