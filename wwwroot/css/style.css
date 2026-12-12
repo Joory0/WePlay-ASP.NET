@@ -39,30 +39,30 @@ header {
     padding: 0px;
 }
 
-.menu li {
-    display: inline;
-}
+    .menu li {
+        display: inline;
+    }
 
-.menu a {
-    color: #A9AAB4;
-    font-weight: bold;
-    padding: 8px 16px;
-    border: 1px solid #1E1F26;
-    border-radius: 20px;
-}
+    .menu a {
+        color: #A9AAB4;
+        font-weight: bold;
+        padding: 8px 16px;
+        border: 1px solid #1E1F26;
+        border-radius: 20px;
+    }
 
-.menu a:hover {
-    color: #D17BFF;
-    border: 1px solid #D17BFF;
-    box-shadow: 0px 0px 10px #D17BFF;
-}
+        .menu a:hover {
+            color: #D17BFF;
+            border: 1px solid #D17BFF;
+            box-shadow: 0px 0px 10px #D17BFF;
+        }
 
-/* the page the user is on now (best practices) */
-.menu a.current {
-    color: #15161B;
-    background-color: #39FF88;
-    box-shadow: 0px 0px 12px #39FF88;
-}
+        /* the page the user is on now (best practices) */
+        .menu a.current {
+            color: #15161B;
+            background-color: #39FF88;
+            box-shadow: 0px 0px 12px #39FF88;
+        }
 
 /* ----- layering (z-index) ----- */
 .hero {
@@ -94,15 +94,15 @@ header {
     padding-top: 50px;
 }
 
-.hero-text h1 {
-    margin: 0px;
-}
+    .hero-text h1 {
+        margin: 0px;
+    }
 
-.hero-text p {
-    color: #D6D7DE;
-    font-size: 18px;
-    margin-bottom: 30px;
-}
+    .hero-text p {
+        color: #D6D7DE;
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
 
 /* ----- General classes style ----- */
 a.btn {
@@ -115,10 +115,10 @@ a.btn {
     box-shadow: 0px 0px 15px #39FF88;
 }
 
-a.btn:hover {
-    background-color: #15161B;
-    color: #39FF88;
-}
+    a.btn:hover {
+        background-color: #15161B;
+        color: #39FF88;
+    }
 
 .main {
     width: 85%;
@@ -139,7 +139,8 @@ a.btn:hover {
 /* the NEW badge on top of the upcoming matches box (layering) */
 .badge {
     position: absolute;
-    top: -12px;
+    /* Nouf: moved the badge inside the box, because .box now has overflow: auto (for phones) which cuts off anything outside it */
+    top: 12px;
     right: 20px;
     z-index: 3;
     background-color: #D17BFF;
@@ -304,9 +305,9 @@ footer {
     padding: 15px;
 }
 
-footer a:link, footer a:visited {
-    color: #39FF88;
-}
+    footer a:link, footer a:visited {
+        color: #39FF88;
+    }
 /* ===== Nouf: ADDED - Login and Sign Up pages (built-in Identity pages) ===== */
 
 /* Nouf: ADDED - keep the page away from the screen edges, like Jouri's .main (CSS Part 1, box model p43-45) */

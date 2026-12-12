@@ -9,7 +9,7 @@ var birthMessage = "";
 function startHome() {
     showGreeting();
     addGamePicture();
-    
+
 }
 
 function startSignup() {
@@ -95,8 +95,9 @@ function showGame() {
     var next = gameNumber;
     var count = 1;
 
+    // Nouf: added / at the start of the picture path so it loads from wwwroot/images on any page address
     document.getElementById("gameBox").innerHTML =
-        "<img src='images/game" + gameNumber + ".png' alt='" + name + "' " +
+        "<img src='/images/game" + gameNumber + ".png' alt='" + name + "' " +
         "width='300' height='100' onclick='nextGame()' " +
         "onmouseover='zoomGame(this)' onmouseout='resetGame(this)'>";
 
@@ -494,6 +495,7 @@ function setupLoginForm() {
         validateLoginPassword();
     };
 }
+
 // ===== Nouf: Add / Edit Match form validation =====
 // Nouf: checks the match form before it is sent, shows an alert and stops the form if something is wrong
 function validateMatch() {

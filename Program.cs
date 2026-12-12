@@ -33,7 +33,7 @@ if (app.Environment.IsDevelopment())
 else
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days.I may need to change this for the scenarios
+   
     app.UseHsts();
 }
 

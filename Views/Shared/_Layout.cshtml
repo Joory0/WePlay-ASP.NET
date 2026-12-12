@@ -116,11 +116,20 @@
             <a asp-area="" asp-controller="Matches"
                asp-action="SearchForm">Search</a> |
 
-            <a asp-area="Identity"
-               asp-page="/Account/Login">Login</a> |
+            @* Nouf: logged-in users see Logout in the footer, visitors see Login and Sign Up (same check as the top menu) *@
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Logout">Logout</a> @:|
+            }
+            else
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Login">Login</a> @:|
 
-            <a asp-area="Identity"
-               asp-page="/Account/Register">Sign Up</a> |
+                <a asp-area="Identity"
+                   asp-page="/Account/Register">Sign Up</a> @:|
+            }
 
             <a asp-area="" asp-controller="Home"
                asp-action="AboutUs">About Us</a>
