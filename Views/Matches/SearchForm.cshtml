@@ -1,5 +1,6 @@
 ﻿@{
-    ViewData["Title"] = "Search";
+    @* Nouf: changed the title from "Search" to "Search Matches" so it matches the menu and the Search link turns green *@
+    ViewData["Title"] = "Search Matches";
 }
 
 <div class="main">
@@ -11,6 +12,7 @@
                 <label for="SearchPhrase">Search by game or team</label>
                 <input name="SearchPhrase" class="field" required />
             </div>
+
             <div>
                 <input type="submit" value="Search" class="form-btn" />
             </div>
