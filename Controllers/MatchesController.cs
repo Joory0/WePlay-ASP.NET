@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WePlay.Models;
 using WePlay.Data;
-using Microsoft.AspNetCore.Authorization; // Nouf: needed for [Authorize] (ASP.NET Part 5, slides 96-103)
+using Microsoft.AspNetCore.Authorization; // Nouf: needed for [Authorize] 
 
 public class MatchesController : Controller
 {
@@ -14,7 +14,7 @@ public class MatchesController : Controller
     }
 
     // GET: MATCHS
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index() /* bring all matches and send it to view*/
     {
         return View(await _context.Match.ToListAsync());
     }
